@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Funnel Dropout Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            background: white;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 36px;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        h3 {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #718096;
+            margin-bottom: 40px;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .brainstorm-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .thought-bubble {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 20px;
+            color: white;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .thought-bubble:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .thought-bubble:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .thought-bubble:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .thought-bubble h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .thought-bubble p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .brain-icon {
+            text-align: center;
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        .funnel-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .funnel-stage {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .funnel-stage:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .funnel-stage:nth-child(1) { width: 90%; }
+        .funnel-stage:nth-child(2) { width: 75%; }
+        .funnel-stage:nth-child(3) { width: 60%; }
+        .funnel-stage:nth-child(4) { width: 45%; }
+        .funnel-stage:nth-child(5) { width: 30%; }
+
+        .problem-icon {
+            font-size: 60px;
+            margin: 20px 0;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .persona-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .persona-card {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 3px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .persona-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .persona-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .persona-card h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .persona-card p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .attributes-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .attribute-item {
+            background: #edf2f7;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+        }
+
+        .attribute-item h4 {
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .attribute-item p {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .challenge-grid {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .challenge-item {
+            background: #fff5f5;
+            border-left: 5px solid #f56565;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: start;
+            gap: 15px;
+        }
+
+        .challenge-icon {
+            font-size: 30px;
+            flex-shrink: 0;
+        }
+
+        .challenge-content h4 {
+            color: #c53030;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .challenge-content p {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .pseudocode-box {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 20px 0;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .pseudocode-box .keyword {
+            color: #81e6d9;
+            font-weight: 600;
+        }
+
+        .pseudocode-box .comment {
+            color: #a0aec0;
+            font-style: italic;
+        }
+
+        .pseudocode-box .string {
+            color: #fbd38d;
+        }
+
+        .code-snippet {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .code-snippet .python-keyword {
+            color: #fc8181;
+        }
+
+        .code-snippet .python-function {
+            color: #90cdf4;
+        }
+
+        .code-snippet .python-string {
+            color: #9ae6b4;
+        }
+
+        .code-snippet .python-comment {
+            color: #718096;
+        }
+
+        .architecture-diagram {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .module-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .module-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .arrow {
+            font-size: 30px;
+            color: #667eea;
+        }
+
+        .results-showcase {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .result-card {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .result-card h4 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .result-preview {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .impact-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+        }
+
+        .impact-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .impact-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .team-info {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 12px;
+        }
+
+        .team-members {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member .name {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .team-member .id {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding: 10px 0;
+            color: #4a5568;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-number">1 / 15</div>
+            <div class="content">
+                <h1>🛒 E-Commerce Funnel Dropout Analysis</h1>
+                <p class="subtitle">Transforming Data Into Actionable Business Insights</p>
+                <div class="brain-icon">🧠💡📊</div>
+                <div class="team-info">
+                    <h3>Developed By</h3>
+                    <div class="team-members">
+                        <div class="team-member">
+                            <div class="name">Anushay Khan</div>
+                            <div class="id">24K-5652</div>
+                        </div>
+                        <div class="team-member">
+                            <div class="name">Aaiyshma Ali</div>
+                            <div class="id">24K-5563</div>
+                        </div>
+                        <div class="team-member">
+                            <div class="name">Zobia Ahmed</div>
+                            <div class="id">24K-5610</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar" style="width: 6.67%"></div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <div class="slide-number">2 / 15</div>
+            <div class="content">
+                <h2>💭 The Initial Thought Process</h2>
+                <div class="problem-icon" style="text-align: center;">🤔❓</div>
+                <h3 style="text-align: center; color: #c53030; margin: 30px 0;">
+                    "Why do online stores lose 98% of their visitors?"
+                </h3>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">10,000</div>
+                        <div class="stat-label">Monthly Visitors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">150</div>
+                        <div class="stat-label">Actual Purchases</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1.5%</div>
+                        <div class="stat-label">Conversion Rate</div>
+                    </div>
+                </div>
+                <h3 style="margin-top: 40px;">The Core Question:</h3>
+                <p style="font-size: 18px; color: #2d3748; line-height: 1.8; margin-top: 15px;">
+                    Where exactly are users dropping off in the shopping journey, and what can we do about it?
+                </p>
+            </div>
+            <div class="progress-bar" style="width: 13.33%"></div>
+        </div>
+
+        <!-- Slide 3: Brainstorming -->
+        <div class="slide">
+            <div class="slide-number">3 / 15</div>
+            <div class="content">
+                <h2>🧠 Brainstorming Session</h2>
+                <p class="subtitle" style="font-size: 18px;">Our thought process evolved through key realizations...</p>
+                <div class="brainstorm-container">
+                    <div class="thought-bubble">
+                        <h3>💡 Insight #1</h3>
+                        <p>E-commerce follows a predictable pattern: Browse → Interest → Decision → Purchase. We can map this!</p>
+                    </div>
+                    <div class="thought-bubble">
+                        <h3>📊 Insight #2</h3>
+                        <p>Businesses have clickstream data but lack tools to analyze it effectively. We can bridge this gap!</p>
+                    </div>
+                    <div class="thought-bubble">
+                        <h3>🎯 Insight #3</h3>
+                        <p>Not all dropouts are equal. Finding the WORST stage helps prioritize fixes with maximum ROI.</p>
+                    </div>
+                    <div class="thought-bubble">
+                        <h3>🔧 Insight #4</h3>
+                        <p>Generic advice doesn't help. We need stage-specific, data-driven recommendations!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar" style="width: 20%"></div>
+        </div>
+
+        <!-- Slide 4: The Funnel Concept -->
+        <div class="slide">
+            <div class="slide-number">4 / 15</div>
+            <div class="content">
+                <h2>🎯 Understanding the Funnel Concept</h2>
+                <p style="font-size: 18px; color: #4a5568; margin-bottom: 20px;">
+                    Every user journey follows 5 distinct stages:
+                </p>
+                <div class="funnel-visual">
+                    <div class="funnel-stage">🏠 Landing Page View - Entry Point (100%)</div>
+                    <div class="funnel-stage">🔍 Product Details View - Exploration (40-60%)</div>
+                    <div class="funnel-stage">🛒 Add to Cart - Interest (30-50%)</div>
+                    <div class="funnel-stage">💳 Checkout Initiation - Commitment (20-35%)</div>
+                    <div class="funnel-stage">✅ Purchase Confirmation - Success (1-3%)</div>
+                </div>
+                <p style="font-size: 16px; color: #718096; text-align: center; margin-top: 30px;">
+                    Each stage has fewer users → Our job: Find where the biggest losses occur
+                </p>
+            </div>
+            <div class="progress-bar" style="width: 26.67%"></div>
+        </div>
+
+        <!-- Slide 5: Who Benefits -->
+        <div class="slide">
+            <div class="slide-number">5 / 15</div>
+            <div class="content">
+                <h2>👥 Who Benefits Most From This Tool?</h2>
+                <div class="persona-grid">
+                    <div class="persona-card">
+                        <div class="persona-icon">👔</div>
+                        <h3>Business Owners</h3>
+                        <p>Identify exactly where to invest resources for maximum ROI. Data-driven decisions instead of guesswork.</p>
+                    </div>
+                    <div class="persona-card">
+                        <div class="persona-icon">📊</div>
+                        <h3>Data Analysts</h3>
+                        <p>Automated analysis with statistical rigor. Focus on insights, not manual calculations.</p>
+                    </div>
+                    <div class="persona-card">
+                        <div class="persona-icon">🎨</div>
+                        <h3>UX Designers</h3>
+                        <p>Pinpoint problematic pages and validate design improvements with real metrics.</p>
+                    </div>
+                    <div class="persona-card">
+                        <div class="persona-icon">💻</div>
+                        <h3>Developers</h3>
+                        <p>Measure impact of technical changes (page speed, checkout flow, etc.) on conversions.</p>
+                    </div>
+                    <div class="persona-card">
+                        <div class="persona-icon">📈</div>
+                        <h3>Marketing Teams</h3>
+                        <p>Understand which traffic sources convert best and optimize campaigns accordingly.</p>
+                    </div>
+                    <div class="persona-card">
+                        <div class="persona-icon">🎓</div>
+                        <h3>Students/Researchers</h3>
+                        <p>Learn data analysis, visualization, and real-world business problem-solving.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar" style="width: 33.33%"></div>
+        </div>
+
+        <!-- Slide 6: Key Attributes -->
+        <div class="slide">
+            <div class="slide-number">6 / 15</div>
+            <div class="content">
+                <h2>🎯 Identifying Key Attributes</h2>
+                <p style="font-size: 18px; color: #4a5568; margin-bottom: 20px;">
+                    We needed to capture the right data points for meaningful analysis:
+                </p>
+                <div class="attributes-list">
+                    <div class="attribute-item">
+                        <h4>📝 Session ID</h4>
+                        <p>Unique identifier to track individual user journeys from start to finish.</p>
+                    </div>
+                    <div class="attribute-item">
+                        <h4>⏰ Timestamp</h4>
+                        <p>When each action occurred - essential for sequencing and time analysis.</p>
+                    </div>
+                    <div class="attribute-item">
+                        <h4>🎬 Action Type</h4>
+                        <p>What the user did - view, click, add to cart, purchase, etc.</p>
+                    </div>
+                    <div class="attribute-item">
+                        <h4>👤 User Segment</h4>
+                        <p>New vs. returning vs. premium - behavior differs significantly!</p>
+                    </div>
+                    <div class="attribute-item">
+                        <h4>📱 Device Type</h4>
+                        <p>Mobile vs. desktop vs. tablet - crucial for UX optimization.</p>
+                    </div>
+                    <div class="attribute-item">
+                        <h4>🎯 Funnel Stage</h4>
+                        <p>Standardized stage mapping for consistent analysis across sessions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar" style="width: 40%"></div>
+        </div>
+
+        <!-- Slide 7: Challenges -->
+        <div class="slide">
+            <div class="slide-number">7 / 15</div>
+            <div class="content">
+                <h2>⚠️ Challenges We Faced</h2>
+                <div class="challenge-grid">
+                    <div class="challenge-item">
+                        <div class="challenge-icon">🗂️</div>
+                        <div class="challenge-content">
+                            <h4>Messy Real-World Data</h4>
+                            <p>Different systems log events with different names. We needed robust mapping and cleaning.</p>
+                        </div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">🔢</div>
+                        <div class="challenge-content">
+                            <h4>Complex Calculations</h4>
+                            <p>Converting raw events to meaningful metrics (dropout rates, confidence intervals, etc.) required careful logic.</p>
+                        </div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">📊</div>
+                        <div class="challenge-content">
+                            <h4>Making Data Understandable</h4>
+                            <p>Numbers alone don't help. Needed visualizations and plain-English recommendations.</p>
+                        </div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">⚡</div>
+                        <div class="challenge-content">
+                            <h4>Performance at Scale</h4>
+                            <p>System must handle 100K+ events efficiently without crashes or slowdowns.</p>
+                        </div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">🎯</div>
+                        <div class="challenge-content">
+                            <h4>Actionable Recommendations</h4>
+                            <p>Generic advice is useless. Needed stage-specific, context-aware suggestions based on actual patterns.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar" style="width: 46.67%"></div>
+        </div>
+
+        <!-- Slide 8: Flowchart -->
+        <div class="slide">
+            <div class="slide-number">8 / 15</div>
+            <div class="content">
+                <h2>📝 System Logic Flowchart</h2>
+                <p style="font-size: 16px; color: #4a5568; margin-bottom: 20px;">
+                    Complete workflow from data input to actionable recommendations:
+                </p>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 20px;">
+                    
+                    <!-- Start -->
+                    <div style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); color: white; padding: 15px 40px; border-radius: 25px; font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                        🚀 START
+                    </div>
+                    
+                    <div style="font-size: 30px; color: #667eea;">↓</div>
+                    
+                    <!-- Load Data -->
+                    <div style="background: white; border: 3px solid #667eea; padding: 20px 30px; border-radius: 12px; text-align: center; min-width: 350px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                        <div style="font-weight: 700; color: #2d3748; font-size: 18px; margin-bottom: 8px;">📂 LOAD DATA</div>
+                        <div style="font-size: 14px; color: #718096;">Read CSV or Generate Simulated Data</div>
+                    </div>
+                    
+                    <div style="font-size: 30px; color: #667eea;">↓</div>
+                    
+                    <!-- Decision: Valid Data? -->
+                    <div style="background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%); color: white; padding: 20px 30px; border-radius: 12px; text-align: center; min-width: 350px; position: relative; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                        <div style="font-weight: 700; font-size: 18px; margin-bottom: 8px;">❓ VALID DATA?</div>
+                        <div style="font-size: 14px;">Has required columns?</div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 50px; align-items: center; width: 100%;">
+                        <div style="flex: 1; text-align: right;">
+                            <div style="display: inline-block; background: #fc8181; color: white; padding: 8px 20px; border-radius: 8px; font-weight: 600; font-size: 14px;">❌ NO</div>
+                            <div style="font-size: 24px; color: #fc8181; margin-top: 5px;">→</div>
+                        </div>
+                        <div style="width: 2px; height: 40px; background: #667eea;"></div>
+                        <div style="flex: 1;">
+                            <div style="display: inline-block; background: #48bb78; color: white; padding: 8px 20px; border-radius: 8px; font-weight: 600; font-size: 14px;">✓ YES</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 50px; width: 100%; align-items: start;">
+                        <div style="flex: 1; text-align: right;">
+                            <div style="background: #fff5f5; border: 2px solid #fc8181; padding: 15px; border-radius: 10px; display: inline-block; font-weight: 600; color: #c53030;">
+                                🚫 SHOW ERROR<br>
+                                <span style="font-size: 12px; font-weight: normal;">Exit Process</span>
+                            </div>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 30px; color: #667eea; text-align: center;">↓</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Clean Data -->
+                    <div style="background: white; border: 3px solid #667eea; padding: 20px 30px; border-radius: 12px; text-align: center; min-width: 350px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                        <div style="font-weight: 700; color: #2d3748; font-size: 18px; margin-bottom: 8px;">🧹 CLEAN & STRUCTURE</div>
+                        <div style="font-size: 14px; color: #718096;">Remove duplicates • Sort events • Standardize</div>
+                    </div>
+                    
+                    <div style="font-size: 30px; color: #667eea;">↓</div>
+                    
+                    <!-- Calculate Metrics -->
+                    <div style="background: white; border: 3px solid #667eea; padding: 20px 30px; border-radius: 12px; text-align: center; min-width: 350px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                        <div style="font-weight: 700; color: #2d3748; font-size: 18px; margin-bottom: 8px;">🧮 CALCULATE METRICS</div>
+                        <div style="font-size: 14px; color: #718096;">Conversion rates • Dropout rates • Statistics</div>
+                    </div>
+                    
+                    <div style="font-size: 30px; color: #667eea;">↓</div>
+                    
+                    <!-- Identify Critical Stage -->
+                    <div style="background: white; border: 3px solid #667eea; padding: 20px 30px; border-radius: 12px; text-align: center; min-width: 350px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                        <div style="font-weight: 700; color: #2d3748; font-size: 18px; margin-bottom: 8px;">🎯 IDENTIFY CRITICAL STAGE</div>
+                        <div style="font-size: 14px; color: #718096;">Find highest dropout point</div>
+                    </div>
+                    
+                    <div style="font-size: 30px; color: #667eea;">↓</div>
+                    
+                    <!-- Decision: Dropout Critical? -->
+                    <div style="background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%); color: white; padding: 20px 30px; border-radius: 12px; text-align: center; min-width: 350px; position: relative; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                        <div style="font-weight: 700; font-size: 18px; margin-bottom: 8px;">⚠️ DROPOUT > 35%?</div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 50px; align-items: center;">
+                        <div style="background: #fc8181; color: white; padding: 10px 20px; border-radius: 8px; font-weight: 600;">NO → Normal Priority</div>
+                        <div style="background: #f56565; color: white; padding: 10px 20px; border-radius: 8px; font-weight: 600;">YES → 🚨 CRITICAL ALERT</div>
+                    </div>
+                    
+                    <div style="font-size: 30px; color: #667eea;">↓</div>
+                    
+                    <!-- Generate Outputs -->
+                    <div style="background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%); color: white; padding: 20px 30px; border-radius: 12px; text-align: center; min-width: 350px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                        <div style="font-weight: 700; font-size: 18px; margin-bottom: 8px;">📊 GENERATE OUTPUTS</div>
+                        <div style="font-size: 14px;">Charts • Reports • Recommendations</div>
+                    </div>
+                    
+                    <div style="font-size: 30px; color: #667eea;">↓</div>
+                    
+                    <!-- End -->
+                    <div style="background: linear-gradient(135deg, #fc8181 0%, #f56565 100%); color: white; padding: 15px 40px; border-radius: 25px; font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                        🏁 END
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="progress-bar" style="width: 53.33%"></div>
+        </div>
+
+        <!-- Slide 9: Python Implementation -->
+        <div class="slide">
+            <div class="slide-number">9 / 15</div>
+            <div class="content">
+                <h2>🐍 Translating to Python Code</h2>
+                <p style="font-size: 16px; color: #4a5568; margin-bottom: 15px;">
+                    Example: Core funnel calculation logic
+                </p>
+                <div class="code-snippet">
+<span class="python-keyword">def</span> <span class="python-function">calculate_funnel_metrics</span>(df_clickstream):
+    <span class="python-comment"># Group by session and find max stage reached</span>
+    session_summary = df_clickstream.groupby(<span class="python-string">'session_id'</span>).agg({
+        <span class="python-string">'stage_index'</span>: <span class="python-string">'max'</span>,
+        <span class="python-string">'timestamp'</span>: [<span class="python-string">'min'</span>, <span class="python-string">'max'</span>]
+    })
+    
+    metrics = []
+    <span class="python-keyword">for</span> idx, stage <span class="python-keyword">in</span> enumerate(FUNNEL_STAGES):
+        <span class="python-comment"># Count sessions that reached at least this stage</span>
+        sessions_reached = (session_summary[<span class="python-string">'stage_index'</span>] >= idx).sum()
+        
+        <span class="python-comment"># Calculate conversion and dropout rates</span>
+        <span class="python-keyword">if</span> idx == 0:
+            sessions_entered = len(session_summary)
+        <span class="python-keyword">else</span>:
+            sessions_entered = (session_summary[<span class="python-string">'stage_index'</span>] >= idx - 1).sum()
+        
+        conversion_rate = (sessions_reached / sessions_entered) * 100
+        dropout_rate = 100 - conversion_rate
+        
+        metrics.append({
+            <span class="python-string">'stage'</span>: stage,
+            <span class="python-string">'reached'</span>: sessions_reached,
+            <span class="python-string">'conversion'</span>: conversion_rate,
+            <span class="python-string">'dropout'</span>: dropout_rate
+        })
+    
+    <span class="python-keyword">return</span> pd.DataFrame(metrics)
+                </div>
+            </div>
+            <div class="progress-bar" style="width: 60%"></div>
+        </div>
+
+        <!-- Slide 10: Architecture -->
+        <div class="slide">
+            <div class="slide-number">10 / 15</div>
+            <div class="content">
+                <h2>🏗️ System Architecture</h2>
+                <p style="font-size: 16px; color: #4a5568; margin-bottom: 20px;">
+                    Modular design with 7 specialized components:
+                </p>
+                <div class="architecture-diagram">
+                    <div class="module-flow">
+                        <div class="module-box">config.py<br>📋 Settings</div>
+                        <div class="arrow">→</div>
+                        <div class="module-box">data_processor.py<br>🧹 Clean Data</div>
+                        <div class="arrow">→</div>
+                        <div class="module-box">metrics_calculator.py<br>🧮 Calculate</div>
+                    </div>
+                    <div style="margin: 20px 0; font-size: 30px; color: #667eea;">↓</div>
+                    <div class="module-flow">
+                        <div class="module-box">visualizer.py<br>🎨 Charts</div>
+                        <div class="arrow">←</div>
+                        <div class="module-box">reporter.py<br>📄 Reports</div>
+                        <div class="arrow">←</div>
+                        <div class="module-box">user_interface.py<br>🎛️ UI Menu</div>
+                    </div>
+                    <div style="margin: 20px 0; font-size: 30px; color: #667eea;">↓</div>
+                    <div class="module-box">main.py - 🚀 Launch Point</div>
+                </div>
+                <ul style="margin-top: 30px;">
+                    <li>Each module has one clear responsibility</li>
+                    <li>Changes to one don't break others (loose coupling)</li>
+                    <li>Easy to test and maintain individually</li>
+                </ul>
+            </div>
+            <div class="progress-bar" style="width: 66.67%"></div>
+        </div>
+
+        <!-- Slide 11: Data Processing -->
+        <div class="slide">
+            <div class="slide-number">11 / 15</div>
+            <div class="content">
+                <h2>🔄 Data Processing Pipeline</h2>
+                <div class="code-snippet" style="font-size: 12px;">
+<span class="python-comment"># Example: Realistic data simulation with multiple events</span>
+<span class="python-keyword">for</span> i <span class="python-keyword">in</span> range(num_users):
+    session_id = <span class="python-string">f"SESS_{i:06d}"</span>
+    user_segment = random.choice([<span class="python-string">'new'</span>, <span class="python-string">'returning'</span>, <span class="python-string">'premium'</span>])
+    device = random.choice([<span class="python-string">'mobile'</span>, <span class="python-string">'desktop'</span>, <span class="python-string">'tablet'</span>])
+    
+    <span class="python-comment"># Every session starts at landing page</span>
+    events.append({
+        <span class="python-string">'session_id'</span>: session_id,
+        <span class="python-string">'timestamp'</span>: current_time,
+        <span class="python-string">'action'</span>: <span class="python-string">'Landing Page View'</span>,
+        <span class="python-string">'user_segment'</span>: user_segment,
+        <span class="python-string">'device'</span>: device
+    })
+    
+    <span class="python-comment"># Progress through funnel with realistic probabilities</span>
+    <span class="python-keyword">for</span> stage <span class="python-keyword">in</span> FUNNEL_STAGES[1:]:
+        <span class="python-comment"># Adjust probability based on user type and device</span>
+        probability = BASE_PROB
+        <span class="python-keyword">if</span> user_segment == <span class="python-string">'premium'</span>:
+            probability *= 1.15  <span class="python-comment"># Premium users convert better</span>
+        <span class="python-keyword">if</span> device == <span class="python-string">'mobile'</span>:
+            probability *= 0.90  <span class="python-comment"># Mobile has lower conversion</span>
+        
+        <span class="python-keyword">if</span> random.random() < probability:
+            current_time += timedelta(seconds=random.randint(15, 180))
+            events.append({<span class="python-string">'session_id'</span>: session_id, <span class="python-string">'action'</span>: stage, ...})
+        <span class="python-keyword">else</span>:
+            <span class="python-keyword">break</span>  <span class="python-comment"># User dropped off!</span>
+                </div>
+                <p style="margin-top: 20px; font-size: 15px; color: #4a5568;">
+                    ✅ Realistic user behavior with backtracking<br>
+                    ✅ Segment and device-based probability adjustments<br>
+                    ✅ Multiple events per session (not just one per stage)
+                </p>
+            </div>
+            <div class="progress-bar" style="width: 73.33%"></div>
+        </div>
+
+        <!-- Slide 12: Visualization Examples -->
+        <div class="slide">
+            <div class="slide-number">12 / 15</div>
+            <div class="content">
+                <h2>📊 Visualization Outputs</h2>
+                <div class="results-showcase">
+                    <div class="result-card">
+                        <h4>🎯 Funnel Flow Chart</h4>
+                        <div class="result-preview">
+                            <div style="background: linear-gradient(90deg, #667eea, #764ba2); height: 40px; width: 100%; border-radius: 5px; margin: 5px 0; display: flex; align-items: center; padding: 0 15px; color: white; font-weight: 600;">Landing: 5,000 (100%)</div>
+                            <div style="background: linear-gradient(90deg, #667eea, #764ba2); height: 40px; width: 75%; border-radius: 5px; margin: 5px 0; display: flex; align-items: center; padding: 0 15px; color: white; font-weight: 600;">Product: 2,750 (55%)</div>
+                            <div style="background: linear-gradient(90deg, #667eea, #764ba2); height: 40px; width: 55%; border-radius: 5px; margin: 5px 0; display: flex; align-items: center; padding: 0 15px; color: white; font-weight: 600;">Cart: 1,320 (48%)</div>
+                            <div style="background: linear-gradient(90deg, #667eea, #764ba2); height: 40px; width: 40%; border-radius: 5px; margin: 5px 0; display: flex; align-items: center; padding: 0 15px; color: white; font-weight: 600;">Checkout: 950 (72%)</div>
+                            <div style="background: linear-gradient(90deg, #667eea, #764ba2); height: 40px; width: 30%; border-radius: 5px; margin: 5px 0; display: flex; align-items: center; padding: 0 15px; color: white; font-weight: 600;">Purchase: 741 (78%)</div>
+                        </div>
+                    </div>
+                    <div class="result-card">
+                        <h4>📉 Dropout Analysis</h4>
+                        <div class="result-preview">
+                            <div style="margin: 10px 0;">
+                                <div style="font-weight: 600; color: #2d3748;">Product View: 45% dropout</div>
+                                <div style="background: #f56565; height: 25px; width: 45%; border-radius: 5px; margin: 5px 0;"></div>
+                            </div>
+                            <div style="margin: 10px 0;">
+                                <div style="font-weight: 600; color: #2d3748;">Add to Cart: 52% dropout</div>
+                                <div style="background: #fc8181; height: 25px; width: 52%; border-radius: 5px; margin: 5px 0;"></div>
+                            </div>
+                            <div style="margin: 10px 0;">
+                                <div style="font-weight: 600; color: #2d3748;">Checkout: 28% dropout</div>
+                                <div style="background: #f6ad55; height: 25px; width: 28%; border-radius: 5px; margin: 5px 0;"></div>
+                            </div>
+                            <div style="margin: 10px 0;">
+                                <div style="font-weight: 600; color: #2d3748;">Purchase: 22% dropout</div>
+                                <div style="background: #68d391; height: 25px; width: 22%; border-radius: 5px; margin: 5px 0;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-card">
+                        <h4>👥 Segment Comparison</h4>
+                        <div class="result-preview" style="font-size: 12px;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr style="background: #edf2f7;">
+                                    <th style="padding: 8px; text-align: left;">Segment</th>
+                                    <th style="padding: 8px; text-align: right;">Conv Rate</th>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;">Premium Users</td>
+                                    <td style="padding: 8px; text-align: right; color: #48bb78; font-weight: 600;">18.2%</td>
+                                </tr>
+                                <tr style="background: #f7fafc;">
+                                    <td style="padding: 8px;">Returning</td>
+                                    <td style="padding: 8px; text-align: right; color: #4299e1; font-weight: 600;">15.1%</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;">New Users</td>
+                                    <td style="padding: 8px; text-align: right; color: #ed8936; font-weight: 600;">12.8%</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="result-card">
+                        <h4>💡 Smart Recommendations</h4>
+                        <div class="result-preview" style="font-size: 13px; line-height: 1.8;">
+                            <div style="color: #c53030; font-weight: 600; margin-bottom: 8px;">🚨 Critical: Add to Cart Stage</div>
+                            <div style="color: #2d3748;">
+                                • Simplify the "Add to Cart" button<br>
+                                • Show shipping costs early<br>
+                                • Display real-time inventory<br>
+                                • Potential recovery: +370 purchases/month
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar" style="width: 80%"></div>
+        </div>
+
+        <!-- Slide 13: Key Features -->
+        <div class="slide">
+            <div class="slide-number">13 / 15</div>
+            <div class="content">
+                <h2>✨ Key Features Implemented</h2>
+                <div class="attributes-list" style="grid-template-columns: 1fr;">
+                    <div class="attribute-item">
+                        <h4>📊 Comprehensive Metrics</h4>
+                        <p>Conversion rates, dropout rates, confidence intervals, funnel efficiency scores, and time-based analysis.</p>
+                    </div>
+                    <div class="attribute-item">
+                        <h4>🎨 Professional Visualizations</h4>
+                        <p>4 chart types (funnel flow, dropout bars, segment comparison, comprehensive dashboard) with color-coded severity.</p>
+                    </div>
+                    <div class="attribute-item">
+                        <h4>🎯 Segmented Analysis</h4>
+                        <p>Compare performance across user types (new/returning/premium) and devices (mobile/desktop/tablet).</p>
+                    </div>
+                    <div class="attribute-item">
+                        <h4>💡 Smart Recommendations</h4>
+                        <p>Stage-specific, data-driven suggestions with ROI impact estimates based on actual dropout patterns.</p>
+                    </div>
+                    <div class="attribute-item">
+                        <h4>📤 Multiple Export Formats</h4>
+                        <p>CSV for Excel analysis, JSON for programmatic access, HTML for web viewing with beautiful formatting.</p>
+                    </div>
+                    <div class="attribute-item">
+                        <h4>🎛️ Interactive UI</h4>
+                        <p>9-option menu system allowing non-programmers to run complete analysis without touching code.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar" style="width: 86.67%"></div>
+        </div>
+
+        <!-- Slide 14: Impact -->
+        <div class="slide">
+            <div class="slide-number">14 / 15</div>
+            <div class="content">
+                <h2>💰 Real-World Business Impact</h2>
+                <p class="subtitle" style="font-size: 18px;">Example: Optimizing a checkout page with 52% dropout</p>
+                <div class="impact-metrics">
+                    <div class="impact-card">
+                        <div class="impact-value">5,000</div>
+                        <div class="impact-label">Monthly Visitors</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-value">1,320</div>
+                        <div class="impact-label">Reach Checkout</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-value">52%</div>
+                        <div class="impact-label">Current Dropout</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-value">686</div>
+                        <div class="impact-label">Lost Sales</div>
+                    </div>
+                </div>
+                <h3 style="margin: 40px 0 20px 0; text-align: center;">If we reduce dropout by just 30%:</h3>
+                <div class="stat-grid">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">
+                        <div class="stat-number">206</div>
+                        <div class="stat-label">Additional Purchases</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);">
+                        <div class="stat-number">$5,150</div>
+                        <div class="stat-label">Extra Monthly Revenue</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%);">
+                        <div class="stat-number">$61,800</div>
+                        <div class="stat-label">Annual Impact</div>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 30px; font-size: 18px; color: #2d3748; font-weight: 600;">
+                    This tool identifies WHERE to focus for maximum ROI! 🎯
+                </p>
+            </div>
+            <div class="progress-bar" style="width: 93.33%"></div>
+        </div>
+
+        <!-- Slide 15: Conclusion -->
+        <div class="slide">
+            <div class="slide-number">15 / 15</div>
+            <div class="content">
+                <h2>🎓 What We Learned & Achieved</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                    <div>
+                        <h3>Technical Skills 💻</h3>
+                        <ul style="margin-top: 15px;">
+                            <li>Object-oriented Python programming</li>
+                            <li>Data analysis with Pandas & NumPy</li>
+                            <li>Data visualization with Matplotlib</li>
+                            <li>Modular software architecture</li>
+                            <li>Error handling & input validation</li>
+                            <li>Interactive console applications</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Business Skills 📊</h3>
+                        <ul style="margin-top: 15px;">
+                            <li>Understanding conversion funnels</li>
+                            <li>Data-driven decision making</li>
+                            <li>ROI analysis and impact estimation</li>
+                            <li>User behavior analysis</li>
+                            <li>Translating data to recommendations</li>
+                            <li>Presentation & communication</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 15px; margin-top: 40px; text-align: center; color: white;">
+                    <h2 style="color: white; margin-bottom: 15px;">🚀 From Idea to Production-Ready System</h2>
+                    <p style="font-size: 18px; line-height: 1.8;">
+                        We transformed a business problem into a complete analytical solution that's:<br>
+                        ✅ Modular & Maintainable • ✅ User-Friendly • ✅ Scalable • ✅ Professional Quality
+                    </p>
+                </div>
+                <div class="team-info" style="margin-top: 30px;">
+                    <h3>Thank You! 🙏</h3>
+                    <p style="margin-top: 10px; color: #718096;">Questions?</p>
+                </div>
+            </div>
+            <div class="progress-bar" style="width: 100%"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Click navigation
+        document.addEventListener('click', (e) => {
+            const rect = document.querySelector('.slide.active').getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const width = rect.width;
+            
+            if (clickX > width / 2) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        });
+
+        // Touch navigation for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) {
+                nextSlide();
+            } else if (touchEndX - touchStartX > 50) {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
